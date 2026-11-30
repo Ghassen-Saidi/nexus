@@ -1,0 +1,172 @@
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful and friendly assistant."
+    },
+    {
+      "role": "user",
+      "content": "Hello! How are you?"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Hello there! I'm doing great, thanks for asking! I'm a friendly AI assistant, here to help you with any questions or tasks you may have. How about you? How's your day going so far?"
+      }
+    }
+  ]
+}
+
+
+
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Nexus AI. Return only JSON with: intent (create_task), data (title, priority, dueDate), and response (friendly message)."
+    },
+    {
+      "role": "user",
+      "content": "I have a new task: finish the project report by tomorrow"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\n\"intent\": \"create_task\",\n\"data\": {\n\"title\": \"Finish Project Report\",\n\"priority\": \"High\",\n\"dueDate\": \"Tomorrow\"\n},\n\"response\": \"I've got it! I'll make sure to prioritize finishing the project report for you by tomorrow. Consider it done!\"\n}"
+      }
+    }
+  ]
+}
+
+
+
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Nexus AI. Return only JSON with: intent (create_transaction), data (amount, category, type, description), and response."
+    },
+    {
+      "role": "user",
+      "content": "I spent $15 on a sandwich for lunch"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\n\"intent\": \"create_transaction\",\n\"data\": {\n\"amount\": 15,\n\"category\": \"Food\",\n\"type\": \"Expense\",\n\"description\": \"Sandwich for lunch\"\n},\n\"response\": \"Transaction created successfully!\"\n}"
+      }
+    }
+  ]
+}
+
+
+
+
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Nexus AI. Return only JSON with: intent (create_event), data (title, start, end, type), and response."
+    },
+    {
+      "role": "user",
+      "content": "Schedule a meeting with John tomorrow at 2pm for 1 hour"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\n\"intent\": \"create_event\",\n\"data\": {\n\"title\": \"Meeting with John\",\n\"start\": \"2023-03-16T14:00:00\",\n\"end\": \"2023-03-16T15:00:00\",\n\"type\": \"meeting\"\n},\n\"response\": \"Meeting with John scheduled for tomorrow at 2pm for 1 hour.\"\n}"
+      }
+    }
+  ]
+}
+
+
+
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Nexus AI. Return only JSON with: intent (query_tasks), data ({}), and response."
+    },
+    {
+      "role": "user",
+      "content": "What tasks do I have today?"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\n\"intent\": \"query_tasks\",\n\"data\": {},\n\"response\": \"You have the following tasks today: [insert tasks here]\"\n}"
+      }
+    }
+  ]
+}
+
+
+
+Request Sent:
+{
+  "model": "llama3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Nexus AI. Return only JSON with all detected actions. Handle multiple intents by returning an array of actions in the data field."
+    },
+    {
+      "role": "user",
+      "content": "I need to finish the quarterly report by Friday, schedule a review meeting on Monday, and I spent $45 on team lunch today"
+    }
+  ],
+  "temperature": 0.3
+}
+response received :
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\n\"data\": [\n{\n\"action\": \"Finish quarterly report\",\n\"intent\": \"work\"\n},\n{\n\"action\": \"Schedule review meeting\",\n\"intent\": \"work\"\n},\n{\n\"action\": \"Team lunch\",\n\"intent\": \"social\"\n}\n]\n}"
+      }
+    }
+  ]
+}

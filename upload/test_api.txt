@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugging Face Space API Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        textarea#userMessage {
+            min-height: 120px;
+            font-size: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .col {
+            flex: 1;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        button.clear {
+            background: #6b7280;
+        }
+        button.clear:hover {
+            box-shadow: 0 5px 20px rgba(107, 114, 128, 0.4);
+        }
+        .quick-tests {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .quick-tests button {
+            font-size: 13px;
+            padding: 8px 16px;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        .quick-tests button:hover {
+            background: #c7d2fe;
+            box-shadow: 0 2px 10px rgba(67, 56, 202, 0.3);
+        }
+        .response {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .response h3 {
+            color: #333;
+            font-size: 16px;
+            margin: 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status.success {
+            background: #10b981;
+            color: white;
+        }
+        .status.error {
+            background: #ef4444;
+            color: white;
+        }
+        .status.loading {
+            background: #f59e0b;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .response-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .response pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .response-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .response-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge.json {
+            background: #10b981;
+            color: white;
+        }
+        .badge.error {
+            background: #ef4444;
+            color: white;
+        }
+        .badge.text {
+            background: #3b82f6;
+            color: white;
+        }
+        .badge.unknown {
+            background: #6b7280;
+            color: white;
+        }
+        .toggle-section {
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .toggle-section:hover {
+            color: #5a67d8;
+        }
+        .hidden {
+            display: none;
+        }
+        .info-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #92400e;
+        }
+        .request-preview {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .request-preview h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .request-preview pre {
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 0;
+            font-size: 12px;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Hugging Face Space API Test</h1>
+        <p class="subtitle">Send your message to the model and see its response</p>
+
+        <div class="info-box">
+            <strong>💡 Tip:</strong> Type your message below and click "Send to Model". The response will show you exactly what the model returns - whether it's JSON, an error, or plain text.
+        </div>
+
+        <div class="section">
+            <label>API URL</label>
+            <input type="text" id="apiUrl" value="https://anu-bis-nexus-backend.hf.space/api/chat/completions">
+        </div>
+
+        <div class="section">
+            <div class="toggle-section" onclick="toggleAdvanced()">
+                <span id="toggleIcon">▶</span> Show Advanced Options (System Prompt, Temperature)
+            </div>
+            <div id="advancedOptions" class="hidden">
+                <div class="row">
+                    <div class="col">
+                        <label>System Prompt (Optional)</label>
+                        <textarea id="systemPrompt" placeholder="Optional system prompt to guide the model's behavior..."></textarea>
+                    </div>
+                    <div class="col" style="flex: 0 0 200px;">
+                        <label>Temperature: <span id="tempValue">0.3</span></label>
+                        <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.3" oninput="document.getElementById('tempValue').textContent = this.value">
+                        <p style="font-size: 11px; color: #666; margin-top: 5px;">
+                            Lower = more focused<br>Higher = more creative
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Quick Examples</label>
+            <div class="quick-tests">
+                <button onclick="setExample('hello')">Simple Hello</button>
+                <button onclick="setExample('task')">Create Task</button>
+                <button onclick="setExample('expense')">Add Expense</button>
+                <button onclick="setExample('event')">Schedule Event</button>
+                <button onclick="setExample('query')">Query Tasks</button>
+                <button onclick="setExample('complex')">Complex Request</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>✉️ Your Message</label>
+            <textarea id="userMessage" placeholder="Type your message here and click 'Send to Model'...
+
+Example: I spent $15 on lunch today"></textarea>
+        </div>
+
+        <div class="section">
+            <button onclick="sendRequest()" id="sendBtn">🚀 Send to Model</button>
+            <button onclick="clearAll()" class="clear">Clear</button>
+        </div>
+
+        <div class="response" id="responseArea" style="display: none;">
+            <div class="response-header">
+                <h3>📥 Model Response</h3>
+                <span class="status" id="statusBadge"></span>
+            </div>
+            <div class="response-meta" id="responseMeta">
+                <span>⏱️ Time: <strong id="responseTime">--</strong></span>
+                <span>📊 Status: <strong id="responseStatus">--</strong></span>
+                <span>📦 Type: <span class="badge" id="responseType">--</span></span>
+            </div>
+            <div class="request-preview" id="requestPreview" style="display: none;">
+                <h4>📤 Request Sent:</h4>
+                <pre id="requestSent"></pre>
+            </div>
+            <div class="response-content">
+                <pre id="responseContent"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            hello: "Hello! How are you?",
+            task: "I have a new task: finish the project report by tomorrow",
+            expense: "I spent $15 on a sandwich for lunch",
+            event: "Schedule a meeting with John tomorrow at 2pm for 1 hour",
+            query: "What tasks do I have today?",
+            complex: "I need to finish the quarterly report by Friday, schedule a review meeting on Monday, and I spent $45 on team lunch today"
+        };
+
+        function setExample(type) {
+            const message = examples[type];
+            document.getElementById('userMessage').value = message;
+
+            // Set appropriate system prompt for examples
+            const systemPrompts = {
+                hello: "You are a helpful and friendly assistant.",
+                task: "You are Nexus AI. Return only JSON with: intent (create_task), data (title, priority, dueDate), and response (friendly message).",
+                expense: "You are Nexus AI. Return only JSON with: intent (create_transaction), data (amount, category, type, description), and response.",
+                event: "You are Nexus AI. Return only JSON with: intent (create_event), data (title, start, end, type), and response.",
+                query: "You are Nexus AI. Return only JSON with: intent (query_tasks), data ({}), and response.",
+                complex: "You are Nexus AI. Return only JSON with all detected actions. Handle multiple intents by returning an array of actions in the data field."
+            };
+
+            document.getElementById('systemPrompt').value = systemPrompts[type] || "";
+        }
+
+        function toggleAdvanced() {
+            const options = document.getElementById('advancedOptions');
+            const icon = document.getElementById('toggleIcon');
+            if (options.classList.contains('hidden')) {
+                options.classList.remove('hidden');
+                icon.textContent = '▼';
+            } else {
+                options.classList.add('hidden');
+                icon.textContent = '▶';
+            }
+        }
+
+        function clearAll() {
+            document.getElementById('userMessage').value = '';
+            document.getElementById('systemPrompt').value = '';
+            document.getElementById('responseArea').style.display = 'none';
+        }
+
+        async function sendRequest() {
+            const apiUrl = document.getElementById('apiUrl').value;
+            const systemPrompt = document.getElementById('systemPrompt').value.trim();
+            const userMessage = document.getElementById('userMessage').value.trim();
+            const temperature = parseFloat(document.getElementById('temperature').value);
+
+            if (!userMessage) {
+                alert('Please enter a message to send to the model.');
+                return;
+            }
+
+            if (!apiUrl) {
+                alert('Please enter an API URL.');
+                return;
+            }
+
+            // Build messages array
+            const messages = [];
+            if (systemPrompt) {
+                messages.push({ role: 'system', content: systemPrompt });
+            }
+            messages.push({ role: 'user', content: userMessage });
+
+            // Build request payload
+            const requestBody = {
+                model: 'llama3',
+                messages: messages,
+                temperature: temperature
+            };
+
+            // Show loading state
+            document.getElementById('responseArea').style.display = 'block';
+            document.getElementById('statusBadge').className = 'status loading';
+            document.getElementById('statusBadge').textContent = '⏳ Sending...';
+            document.getElementById('responseContent').textContent = 'Waiting for model response...';
+            document.getElementById('responseTime').textContent = '--';
+            document.getElementById('responseStatus').textContent = '--';
+            document.getElementById('responseType').textContent = '--';
+            document.getElementById('responseType').className = 'badge';
+            document.getElementById('requestPreview').style.display = 'none';
+            document.getElementById('sendBtn').disabled = true;
+
+            // Show request preview
+            document.getElementById('requestPreview').style.display = 'block';
+            document.getElementById('requestSent').textContent = JSON.stringify(requestBody, null, 2);
+
+            const startTime = Date.now();
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const duration = Date.now() - startTime;
+                const responseText = await response.text();
+
+                // Update metadata
+                document.getElementById('responseTime').textContent = `${duration}ms`;
+                document.getElementById('responseStatus').textContent = `${response.status} ${response.statusText}`;
+
+                // Try to parse as JSON
+                let responseData;
+                let isJson = false;
+                try {
+                    responseData = JSON.parse(responseText);
+                    isJson = true;
+                } catch (e) {
+                    responseData = responseText;
+                }
+
+                // Display response
+                if (isJson) {
+                    document.getElementById('responseContent').textContent = JSON.stringify(responseData, null, 2);
+                    document.getElementById('responseType').textContent = 'JSON';
+                    document.getElementById('responseType').className = 'badge json';
+
+                    // Check if it's an error response
+                    if (responseData.detail || responseData.error) {
+                        document.getElementById('statusBadge').className = 'status error';
+                        document.getElementById('statusBadge').textContent = '❌ Error';
+                        document.getElementById('responseType').textContent = 'ERROR';
+                        document.getElementById('responseType').className = 'badge error';
+                    } else {
+                        document.getElementById('statusBadge').className = 'status success';
+                        document.getElementById('statusBadge').textContent = '✅ Success';
+                    }
+                } else {
+                    // Plain text response
+                    document.getElementById('responseContent').textContent = responseData;
+                    document.getElementById('responseType').textContent = 'TEXT';
+                    document.getElementById('responseType').className = 'badge text';
+
+                    if (response.ok) {
+                        document.getElementById('statusBadge').className = 'status success';
+                        document.getElementById('statusBadge').textContent = '✅ Success';
+                    } else {
+                        document.getElementById('statusBadge').className = 'status error';
+                        document.getElementById('statusBadge').textContent = '❌ Error';
+                        document.getElementById('responseType').textContent = 'ERROR';
+                        document.getElementById('responseType').className = 'badge error';
+                    }
+                }
+
+                if (!response.ok) {
+                    document.getElementById('statusBadge').className = 'status error';
+                    document.getElementById('statusBadge').textContent = '❌ Error';
+                }
+
+            } catch (error) {
+                const duration = Date.now() - startTime;
+
+                document.getElementById('responseTime').textContent = `${duration}ms`;
+                document.getElementById('responseStatus').textContent = 'NETWORK ERROR';
+
+                const errorData = {
+                    error: error.message,
+                    name: error.name,
+                    stack: error.stack
+                };
+
+                document.getElementById('responseContent').textContent = JSON.stringify(errorData, null, 2);
+                document.getElementById('statusBadge').className = 'status error';
+                document.getElementById('statusBadge').textContent = '❌ Network Error';
+                document.getElementById('responseType').textContent = 'ERROR';
+                document.getElementById('responseType').className = 'badge error';
+            }
+
+            document.getElementById('sendBtn').disabled = false;
+        }
+
+        // Allow Ctrl+Enter to send
+        document.getElementById('userMessage').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendRequest();
+            }
+        });
+    </script>
+</body>
+</html>

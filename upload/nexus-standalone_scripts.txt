@@ -1,0 +1,2137 @@
+﻿========================================
+PROJECT: nexus-standalone
+PATH: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone
+DATE: 2026-03-17 20:46:15
+========================================
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\calendar.html
+SIZE: 12746 bytes
+MODIFIED: 03/17/2026 00:30:16
+========================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Flow - Nexus</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex h-screen overflow-hidden tech-grid">
+    <!-- Sidebar -->
+    <aside class="w-64 glass-panel border-r border-white/10 flex flex-col p-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 p-3 mb-6">
+        <div class="size-12 rounded-lg bg-gradient-to-br from-slate-900 to-black flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#00f5ff] text-2xl">hub</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">NEXUS</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">COMMAND CENTER</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 space-y-1">
+        <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="tasks.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">checklist</span>
+          <span class="text-sm font-medium">Tasks</span>
+        </a>
+        <a href="calendar.html" class="flex items-center gap-3 p-3 rounded-lg bg-[#135bec]/20 border border-[#135bec]/30 text-white">
+          <span class="material-symbols-outlined text-[#135bec]">calendar_month</span>
+          <span class="text-sm font-medium">Calendar</span>
+        </a>
+        <a href="finance.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">mindfulness</span>
+          <span class="text-sm font-medium">Knowledge</span>
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="border-t border-white/10 pt-4 mt-4">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-black/40">
+          <div class="size-10 rounded-full bg-gradient-to-br from-[#135bec] to-[#ff00ff] flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">person</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Admin User</p>
+            <p class="text-[10px] font-mono text-slate-500">admin@nexus.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative hud-scanline">
+      <!-- Header -->
+      <header class="glass-panel border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-white">Time Flow</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">CALENDAR_SCHEDULING</p>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white transition-colors z-50" title="System Parameters">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+        <!-- Add Event -->
+        <div class="card">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-[#00f5ff]">event</span>
+            <h3 class="font-mono text-sm font-bold uppercase tracking-tight">New Event</h3>
+          </div>
+          <div class="flex gap-3">
+            <div class="flex gap-2">
+              <button onclick="setEventType('meeting')" id="btn-meeting" class="tab-button active bg-[#135bec] text-white">Meeting</button>
+              <button onclick="setEventType('reminder')" id="btn-reminder" class="tab-button">Reminder</button>
+              <button onclick="setEventType('deadline')" id="btn-deadline" class="tab-button">Deadline</button>
+            </div>
+            <input type="text" id="eventInput" class="input flex-1" placeholder="Enter event title..." onkeypress="if(event.key === 'Enter') addEvent()">
+            <button onclick="addEvent()" class="bg-[#00f5ff] hover:bg-[#00f5ff]/80 text-black font-mono px-4 py-2 rounded-lg font-medium">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card border-l-4 border-l-[#10b981]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Today</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="todayCount">2</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#00f5ff]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Upcoming</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="upcomingCount">1</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#ff00ff]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Past Events</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="pastCount">1</h4>
+          </div>
+        </div>
+
+        <!-- Today's Events -->
+        <div class="card overflow-hidden">
+          <div class="p-4 border-b border-white/10 bg-black/40">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#10b981]">today</span>
+              <h3 class="text-[#10b981] font-mono text-xs font-bold uppercase tracking-widest">Today's Events</h3>
+              <span class="badge bg-[#10b981] text-white ml-auto" id="todayBadge">2</span>
+            </div>
+          </div>
+
+          <div id="todayEvents" class="p-4 space-y-3 max-h-[200px] overflow-y-auto">
+            <!-- Today's events will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="card overflow-hidden">
+          <div class="p-4 border-b border-white/10 bg-black/40">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#00f5ff]">upcoming</span>
+              <h3 class="text-[#00f5ff] font-mono text-xs font-bold uppercase tracking-widest">Upcoming Events</h3>
+              <span class="badge bg-[#00f5ff] text-black ml-auto" id="upcomingBadge">1</span>
+            </div>
+          </div>
+
+          <div id="upcomingEvents" class="p-4 space-y-3 max-h-[300px] overflow-y-auto">
+            <!-- Upcoming events will be rendered here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let events = [
+      {
+        id: '1',
+        title: 'Team Meeting',
+        description: 'Weekly sync with the development team',
+        date: new Date().toISOString().split('T')[0],
+        time: '10:00',
+        duration: '1h',
+        type: 'meeting'
+      },
+      {
+        id: '2',
+        title: 'Project Deadline',
+        description: 'Submit the final project deliverables',
+        date: new Date().toISOString().split('T')[0],
+        time: '18:00',
+        duration: '-',
+        type: 'deadline'
+      },
+      {
+        id: '3',
+        title: 'Client Call',
+        description: 'Discuss requirements for the new feature',
+        date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+        time: '14:00',
+        duration: '30m',
+        type: 'meeting'
+      },
+      {
+        id: '4',
+        title: 'Weekly Review',
+        description: 'Review last week\'s progress',
+        date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+        time: '09:00',
+        duration: '1h',
+        type: 'reminder'
+      }
+    ];
+
+    let currentEventType = 'meeting';
+
+    function getTypeColor(type) {
+      switch (type) {
+        case 'meeting': return 'bg-[#135bec] text-white';
+        case 'reminder': return 'bg-[#f59e0b] text-white';
+        case 'deadline': return 'bg-[#ef4444] text-white';
+        default: return 'bg-slate-500 text-white';
+      }
+    }
+
+    function setEventType(type) {
+      currentEventType = type;
+      document.querySelectorAll('#btn-meeting, #btn-reminder, #btn-deadline').forEach(btn => {
+        btn.classList.remove('active', 'bg-[#135bec]', 'text-white', 'bg-[#f59e0b]', 'bg-[#ef4444]');
+      });
+
+      const btn = document.getElementById(`btn-${type}`);
+      btn.classList.add('active');
+      if (type === 'meeting') btn.classList.add('bg-[#135bec]', 'text-white');
+      else if (type === 'reminder') btn.classList.add('bg-[#f59e0b]', 'text-white');
+      else if (type === 'deadline') btn.classList.add('bg-[#ef4444]', 'text-white');
+    }
+
+    function addEvent() {
+      const input = document.getElementById('eventInput');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const newEvent = {
+        id: Date.now().toString(),
+        title,
+        description: '',
+        date: new Date().toISOString().split('T')[0],
+        time: '09:00',
+        duration: '1h',
+        type: currentEventType
+      };
+
+      events.unshift(newEvent);
+      input.value = '';
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const today = new Date().toISOString().split('T')[0];
+      const todayEvents = events.filter(e => e.date === today);
+      const upcomingEvents = events.filter(e => e.date > today);
+      const pastEvents = events.filter(e => e.date < today);
+
+      // Render today's events
+      document.getElementById('todayEvents').innerHTML = todayEvents.length === 0
+        ? `<div class="text-center py-8"><span class="material-symbols-outlined text-slate-600 text-4xl mb-2">event_busy</span><p class="text-slate-500 font-mono text-xs">No events today</p></div>`
+        : todayEvents.map(event => createEventCard(event)).join('');
+
+      // Render upcoming events
+      document.getElementById('upcomingEvents').innerHTML = upcomingEvents.length === 0
+        ? `<div class="text-center py-8"><span class="material-symbols-outlined text-slate-600 text-4xl mb-2">event_available</span><p class="text-slate-500 font-mono text-xs">No upcoming events</p></div>`
+        : upcomingEvents.map(event => createEventCard(event)).join('');
+
+      // Update stats
+      document.getElementById('todayCount').textContent = todayEvents.length;
+      document.getElementById('upcomingCount').textContent = upcomingEvents.length;
+      document.getElementById('pastCount').textContent = pastEvents.length;
+      document.getElementById('todayBadge').textContent = todayEvents.length;
+      document.getElementById('upcomingBadge').textContent = upcomingEvents.length;
+    }
+
+    function createEventCard(event) {
+      return `
+        <div class="card p-4 border-white/5 hover:border-white/10 transition-colors">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-2">
+                <h4 class="font-mono text-sm font-semibold text-white truncate">${event.title}</h4>
+                <span class="badge ${getTypeColor(event.type)}">${event.type}</span>
+              </div>
+              <p class="text-[10px] font-mono text-slate-400 mb-2 line-clamp-2">${event.description}</p>
+              <div class="flex items-center gap-3 text-[10px] font-mono text-slate-500">
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">calendar_today</span><span>${event.date}</span></div>
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span><span>${event.time}</span></div>
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">timer</span><span>${event.duration}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initial render
+    renderEvents();
+  </script>
+</body>
+</html>
+
+
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\finance.html
+SIZE: 10598 bytes
+MODIFIED: 03/17/2026 00:31:22
+========================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Pulse - Nexus</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex h-screen overflow-hidden tech-grid">
+    <!-- Sidebar -->
+    <aside class="w-64 glass-panel border-r border-white/10 flex flex-col p-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 p-3 mb-6">
+        <div class="size-12 rounded-lg bg-gradient-to-br from-slate-900 to-black flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#00f5ff] text-2xl">hub</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">NEXUS</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">COMMAND CENTER</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 space-y-1">
+        <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="tasks.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">checklist</span>
+          <span class="text-sm font-medium">Tasks</span>
+        </a>
+        <a href="calendar.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="text-sm font-medium">Calendar</span>
+        </a>
+        <a href="finance.html" class="flex items-center gap-3 p-3 rounded-lg bg-[#135bec]/20 border border-[#135bec]/30 text-white">
+          <span class="material-symbols-outlined text-[#135bec]">account_balance_wallet</span>
+          <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">mindfulness</span>
+          <span class="text-sm font-medium">Knowledge</span>
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="border-t border-white/10 pt-4 mt-4">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-black/40">
+          <div class="size-10 rounded-full bg-gradient-to-br from-[#135bec] to-[#ff00ff] flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">person</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Admin User</p>
+            <p class="text-[10px] font-mono text-slate-500">admin@nexus.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative hud-scanline">
+      <!-- Header -->
+      <header class="glass-panel border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-white">Financial Pulse</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">EXPENSE_TRACKING</p>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white transition-colors z-50" title="System Parameters">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+        <!-- Balance Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card border-l-4 border-l-[#10b981]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Total Income</p>
+            <h4 class="text-3xl font-bold font-mono text-[#10b981]" id="totalIncome">$0</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#ef4444]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Total Expenses</p>
+            <h4 class="text-3xl font-bold font-mono text-[#ef4444]" id="totalExpenses">$0</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#135bec]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Balance</p>
+            <h4 class="text-3xl font-bold font-mono" id="balance">$0</h4>
+          </div>
+        </div>
+
+        <!-- Add Transaction -->
+        <div class="card">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-[#10b981]">account_balance_wallet</span>
+            <h3 class="font-mono text-sm font-bold uppercase tracking-tight">New Transaction</h3>
+          </div>
+          <div class="flex gap-3">
+            <input type="text" id="transTitle" class="input flex-1" placeholder="Title">
+            <input type="number" id="transAmount" class="input w-64" placeholder="Amount (positive/negative)" onkeypress="if(event.key === 'Enter') addTransaction()">
+            <input type="text" id="transCategory" class="input w-40" placeholder="Category">
+            <button onclick="addTransaction()" class="bg-[#10b981] hover:bg-[#10b981]/80 text-white font-mono px-4 py-2 rounded-lg font-medium">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="card overflow-hidden">
+          <div class="p-4 border-b border-white/10 bg-black/40">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#10b981]">receipt_long</span>
+              <h3 class="text-[#10b981] font-mono text-xs font-bold uppercase tracking-widest">Recent Transactions</h3>
+              <span class="badge bg-[#10b981] text-white ml-auto" id="transCount">5</span>
+            </div>
+          </div>
+
+          <div id="transactionsList" class="p-4 space-y-3 max-h-[500px] overflow-y-auto">
+            <!-- Transactions will be rendered here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let transactions = [
+      {
+        id: '1',
+        title: 'Salary',
+        amount: 5000,
+        category: 'Income',
+        type: 'income',
+        date: new Date().toISOString().split('T')[0]
+      },
+      {
+        id: '2',
+        title: 'Groceries',
+        amount: -150,
+        category: 'Food',
+        type: 'expense',
+        date: new Date().toISOString().split('T')[0]
+      },
+      {
+        id: '3',
+        title: 'Freelance Project',
+        amount: 800,
+        category: 'Income',
+        type: 'income',
+        date: new Date(Date.now() - 86400000).toISOString().split('T')[0]
+      },
+      {
+        id: '4',
+        title: 'Utilities',
+        amount: -200,
+        category: 'Bills',
+        type: 'expense',
+        date: new Date(Date.now() - 86400000).toISOString().split('T')[0]
+      },
+      {
+        id: '5',
+        title: 'Team Lunch',
+        amount: -45,
+        category: 'Food',
+        type: 'expense',
+        date: new Date(Date.now() - 86400000 * 2).toISOString().split('T')[0]
+      }
+    ];
+
+    function formatMoney(amount) {
+      return '$' + amount.toLocaleString();
+    }
+
+    function addTransaction() {
+      const title = document.getElementById('transTitle').value.trim();
+      const amount = parseFloat(document.getElementById('transAmount').value);
+      const category = document.getElementById('transCategory').value.trim() || 'General';
+
+      if (!title || isNaN(amount)) return;
+
+      const newTransaction = {
+        id: Date.now().toString(),
+        title,
+        amount,
+        category,
+        type: amount >= 0 ? 'income' : 'expense',
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      transactions.unshift(newTransaction);
+
+      // Clear inputs
+      document.getElementById('transTitle').value = '';
+      document.getElementById('transAmount').value = '';
+      document.getElementById('transCategory').value = '';
+
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const container = document.getElementById('transactionsList');
+      container.innerHTML = transactions.map(t => `
+        <div class="card p-4 border-white/5 hover:border-white/10 transition-colors">
+          <div class="flex items-center justify-between">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-2">
+                <h4 class="font-mono text-sm font-semibold text-white truncate">${t.title}</h4>
+                <span class="badge ${t.type === 'income' ? 'bg-[#10b981]' : 'bg-[#ef4444]'} text-white">${t.type}</span>
+              </div>
+              <div class="flex items-center gap-3 text-[10px] font-mono text-slate-500">
+                <span>${t.category}</span>
+                <span>•</span>
+                <span>${t.date}</span>
+              </div>
+            </div>
+            <div class="ml-4">
+              <span class="font-mono text-lg font-bold ${t.type === 'income' ? 'text-[#10b981]' : 'text-[#ef4444]'}">
+                ${t.type === 'income' ? '+' : ''}${formatMoney(t.amount)}
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateBalance();
+    }
+
+    function updateBalance() {
+      const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+      const expenses = Math.abs(transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0));
+      const balance = income - expenses;
+
+      document.getElementById('totalIncome').textContent = formatMoney(income);
+      document.getElementById('totalExpenses').textContent = formatMoney(expenses);
+      document.getElementById('balance').textContent = formatMoney(balance);
+      document.getElementById('balance').className = `text-3xl font-bold font-mono ${balance >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]'}`;
+      document.getElementById('transCount').textContent = transactions.length;
+    }
+
+    // Initial render
+    renderTransactions();
+  </script>
+</body>
+</html>
+
+
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\index.html
+SIZE: 14361 bytes
+MODIFIED: 03/17/2026 00:27:41
+========================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Command Center - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex h-screen overflow-hidden tech-grid">
+    <!-- Sidebar -->
+    <aside class="w-64 glass-panel border-r border-white/10 flex flex-col p-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 p-3 mb-6">
+        <div class="size-12 rounded-lg bg-gradient-to-br from-slate-900 to-black flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#00f5ff] text-2xl">hub</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">NEXUS</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">COMMAND CENTER</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 space-y-1">
+        <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg bg-[#135bec]/20 border border-[#135bec]/30 text-white">
+          <span class="material-symbols-outlined text-[#135bec]">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="tasks.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">checklist</span>
+          <span class="text-sm font-medium">Tasks</span>
+        </a>
+        <a href="calendar.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="text-sm font-medium">Calendar</span>
+        </a>
+        <a href="finance.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">mindfulness</span>
+          <span class="text-sm font-medium">Knowledge</span>
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="border-t border-white/10 pt-4 mt-4">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-black/40">
+          <div class="size-10 rounded-full bg-gradient-to-br from-[#135bec] to-[#ff00ff] flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">person</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Admin User</p>
+            <p class="text-[10px] font-mono text-slate-500">admin@nexus.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative hud-scanline">
+      <!-- Header -->
+      <header class="glass-panel border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-white">Nexus Command Center</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">REAL_TIME</p>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white transition-colors z-50" title="System Parameters">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card border-l-4 border-l-[#135bec]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Active Tasks</p>
+            <h4 class="text-3xl font-bold font-mono text-white">12</h4>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#10b981] text-sm">trending_up</span>
+              <span class="text-[10px] font-mono text-[#10b981]">+24% vs last week</span>
+            </div>
+          </div>
+
+          <div class="card border-l-4 border-l-[#00f5ff]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Today's Events</p>
+            <h4 class="text-3xl font-bold font-mono text-[#00f5ff]">5</h4>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-slate-500 text-sm">event_repeat</span>
+              <span class="text-[10px] font-mono text-slate-400">3 meetings, 2 reminders</span>
+            </div>
+          </div>
+
+          <div class="card border-l-4 border-l-[#10b981]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Total Balance</p>
+            <h4 class="text-3xl font-bold font-mono text-[#10b981]">$142,504</h4>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#10b981] text-sm">account_balance</span>
+              <span class="text-[10px] font-mono text-[#10b981]">+2.4% this month</span>
+            </div>
+          </div>
+
+          <div class="card border-l-4 border-l-[#ff00ff]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Productivity</p>
+            <h4 class="text-3xl font-bold font-mono text-[#ff00ff]">85%</h4>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#ff00ff] text-sm">speed</span>
+              <span class="text-[10px] font-mono text-[#ff00ff]">+5% from last week</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 card">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-[#135bec]">rocket_launch</span>
+              <h3 class="font-mono text-sm font-bold uppercase tracking-tight">Quick Actions</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <a href="tasks.html" class="flex items-center gap-4 p-4 rounded-lg bg-black/40 border border-white/5 hover:border-[#135bec]/30 hover:bg-[#135bec]/5 transition-all cursor-pointer">
+                <div class="size-12 rounded-lg bg-[#135bec]/20 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[#135bec]">checklist</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-mono text-sm font-bold text-white mb-1">Task Matrix</h4>
+                  <p class="text-[10px] font-mono text-slate-500">Manage tasks with AI breakdown</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-600 hover:text-[#135bec]">arrow_forward</span>
+              </a>
+
+              <a href="calendar.html" class="flex items-center gap-4 p-4 rounded-lg bg-black/40 border border-white/5 hover:border-[#00f5ff]/30 hover:bg-[#00f5ff]/5 transition-all cursor-pointer">
+                <div class="size-12 rounded-lg bg-[#00f5ff]/20 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[#00f5ff]">calendar_month</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-mono text-sm font-bold text-white mb-1">Time Flow</h4>
+                  <p class="text-[10px] font-mono text-slate-500">AI-powered scheduling</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-600 hover:text-[#00f5ff]">arrow_forward</span>
+              </a>
+
+              <a href="finance.html" class="flex items-center gap-4 p-4 rounded-lg bg-black/40 border border-white/5 hover:border-[#10b981]/30 hover:bg-[#10b981]/5 transition-all cursor-pointer">
+                <div class="size-12 rounded-lg bg-[#10b981]/20 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[#10b981]">account_balance_wallet</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-mono text-sm font-bold text-white mb-1">Financial Pulse</h4>
+                  <p class="text-[10px] font-mono text-slate-500">Track and analyze expenses</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-600 hover:text-[#10b981]">arrow_forward</span>
+              </a>
+
+              <a href="knowledge.html" class="flex items-center gap-4 p-4 rounded-lg bg-black/40 border border-white/5 hover:border-[#ff00ff]/30 hover:bg-[#ff00ff]/5 transition-all cursor-pointer">
+                <div class="size-12 rounded-lg bg-[#ff00ff]/20 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[#ff00ff]">mindfulness</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-mono text-sm font-bold text-white mb-1">Knowledge Base</h4>
+                  <p class="text-[10px] font-mono text-slate-500">AI-powered search and Q&A</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-600 hover:text-[#ff00ff]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- System Status -->
+          <div class="lg:col-span-4 card">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="material-symbols-outlined text-[#00f5ff]">monitoring</span>
+              <h3 class="font-mono text-sm font-bold uppercase tracking-tight">System Status</h3>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono text-slate-400">Server</span>
+                <span class="text-[10px] font-mono text-[#10b981]">Online</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono text-slate-400">Database</span>
+                <span class="text-[10px] font-mono text-[#10b981]">Connected</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono text-slate-400">AI Model</span>
+                <span class="text-[10px] font-mono text-[#f59e0b]">Loading...</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono text-slate-400">API Gateway</span>
+                <span class="text-[10px] font-mono text-[#10b981]">Active</span>
+              </div>
+
+              <!-- Connect Button -->
+              <div class="pt-4 border-t border-white/10">
+                <button id="connectBtn" class="w-full bg-[#00f5ff] hover:bg-[#00f5ff]/80 text-black font-mono text-xs py-2 rounded-lg font-medium">
+                  <span class="material-symbols-outlined inline-block mr-2">cloud_sync</span>
+                  Connect to Hugging Face Space
+                </button>
+                <p class="text-[10px] font-mono text-slate-600 mt-2 text-center">First connection may take up to 5 minutes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="material-symbols-outlined text-[#ff00ff]">history</span>
+            <h3 class="font-mono text-sm font-bold uppercase tracking-tight">Recent Activity</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 p-3 rounded-lg bg-black/40 border border-white/5">
+              <div class="size-8 rounded-full bg-[#135bec]/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[#135bec] text-sm">add_task</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-mono text-white">New task created</p>
+                <p class="text-[10px] font-mono text-slate-500">2 minutes ago</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-3 rounded-lg bg-black/40 border border-white/5">
+              <div class="size-8 rounded-full bg-[#10b981]/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[#10b981] text-sm">check_circle</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-mono text-white">Task completed</p>
+                <p class="text-[10px] font-mono text-slate-500">15 minutes ago</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-3 rounded-lg bg-black/40 border border-white/5">
+              <div class="size-8 rounded-full bg-[#00f5ff]/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[#00f5ff] text-sm">event</span>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-mono text-white">Calendar event scheduled</p>
+                <p class="text-[10px] font-mono text-slate-500">1 hour ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Connect button interaction
+    document.getElementById('connectBtn').addEventListener('click', function() {
+      this.disabled = true;
+      this.innerHTML = '<span class="material-symbols-outlined inline-block mr-2 animate-spin">refresh</span>Connecting...';
+
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined inline-block mr-2">refresh</span>Refresh Connection';
+        this.disabled = false;
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\knowledge.html
+SIZE: 9427 bytes
+MODIFIED: 03/17/2026 00:32:08
+========================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Base - Nexus</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex h-screen overflow-hidden tech-grid">
+    <!-- Sidebar -->
+    <aside class="w-64 glass-panel border-r border-white/10 flex flex-col p-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 p-3 mb-6">
+        <div class="size-12 rounded-lg bg-gradient-to-br from-slate-900 to-black flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#00f5ff] text-2xl">hub</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">NEXUS</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">COMMAND CENTER</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 space-y-1">
+        <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="tasks.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">checklist</span>
+          <span class="text-sm font-medium">Tasks</span>
+        </a>
+        <a href="calendar.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="text-sm font-medium">Calendar</span>
+        </a>
+        <a href="finance.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 p-3 rounded-lg bg-[#135bec]/20 border border-[#135bec]/30 text-white">
+          <span class="material-symbols-outlined text-[#135bec]">mindfulness</span>
+          <span class="text-sm font-medium">Knowledge</span>
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="border-t border-white/10 pt-4 mt-4">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-black/40">
+          <div class="size-10 rounded-full bg-gradient-to-br from-[#135bec] to-[#ff00ff] flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">person</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Admin User</p>
+            <p class="text-[10px] font-mono text-slate-500">admin@nexus.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative hud-scanline">
+      <!-- Header -->
+      <header class="glass-panel border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-white">Knowledge Base</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">AI_POWERED_QA</p>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white transition-colors z-50" title="System Parameters">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 flex flex-col overflow-hidden p-8 space-y-6">
+        <!-- Chat Container -->
+        <div class="card flex-1 flex flex-col overflow-hidden">
+          <!-- Messages -->
+          <div id="messagesContainer" class="flex-1 overflow-y-auto p-6 space-y-4 max-w-4xl mx-auto">
+            <!-- Messages will be rendered here -->
+          </div>
+
+          <!-- Input -->
+          <div class="border-t border-white/10 p-4 bg-black/40">
+            <div class="flex gap-3 max-w-4xl mx-auto">
+              <input type="text" id="messageInput" class="input flex-1" placeholder="Ask me anything... (Press Enter to send)" onkeypress="if(event.key === 'Enter') sendMessage()">
+              <button onclick="sendMessage()" id="sendBtn" class="bg-[#ff00ff] hover:bg-[#ff00ff]/80 text-white font-mono px-6 py-2 rounded-lg font-medium">
+                <span class="material-symbols-outlined">send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="card p-4">
+          <div class="flex items-center gap-3 text-[10px] font-mono text-slate-500">
+            <span class="material-symbols-outlined text-[#ff00ff]">info</span>
+            <span>Nexus AI is powered by Hugging Face Spaces. First response may take up to 5 minutes if the space is sleeping.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let messages = [
+      {
+        role: 'assistant',
+        content: 'Hello! I\'m Nexus AI. How can I help you today?',
+        timestamp: Date.now()
+      }
+    ];
+
+    function renderMessages() {
+      const container = document.getElementById('messagesContainer');
+      container.innerHTML = messages.map(msg => createMessageBubble(msg)).join('');
+      scrollToBottom();
+    }
+
+    function createMessageBubble(message) {
+      const isUser = message.role === 'user';
+      return `
+        <div class="flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''}">
+          <div class="size-8 rounded-full flex items-center justify-center flex-shrink-0 ${isUser ? 'bg-[#135bec]/20' : 'bg-[#ff00ff]/20'}">
+            <span class="material-symbols-outlined text-sm ${isUser ? 'text-[#135bec]' : 'text-[#ff00ff]'}">
+              ${isUser ? 'person' : 'smart_toy'}
+            </span>
+          </div>
+          <div class="flex-1 max-w-[80%] ${isUser ? 'flex flex-col items-end' : ''}">
+            <div class="bg-black/40 border border-white/10 rounded-lg p-4 ${isUser ? 'bg-[#135bec]/10 border-[#135bec]/20' : ''}">
+              <p class="font-mono text-sm text-slate-300 whitespace-pre-wrap">${message.content}</p>
+            </div>
+            <span class="text-[10px] font-mono text-slate-600 mt-1">${new Date(message.timestamp).toLocaleTimeString()}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const content = input.value.trim();
+      if (!content) return;
+
+      // Add user message
+      messages.push({
+        role: 'user',
+        content,
+        timestamp: Date.now()
+      });
+
+      input.value = '';
+      renderMessages();
+
+      // Show loading indicator
+      const container = document.getElementById('messagesContainer');
+      const loadingDiv = document.createElement('div');
+      loadingDiv.id = 'loading-indicator';
+      loadingDiv.className = 'flex items-start gap-3';
+      loadingDiv.innerHTML = `
+        <div class="size-8 rounded-full bg-[#ff00ff]/20 flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-sm text-[#ff00ff]">smart_toy</span>
+        </div>
+        <div class="flex-1 bg-black/40 border border-white/10 rounded-lg p-4">
+          <div class="flex items-center gap-2">
+            <div class="size-2 rounded-full bg-[#ff00ff] animate-bounce"></div>
+            <div class="size-2 rounded-full bg-[#ff00ff] animate-bounce" style="animation-delay: 0.1s"></div>
+            <div class="size-2 rounded-full bg-[#ff00ff] animate-bounce" style="animation-delay: 0.2s"></div>
+          </div>
+        </div>
+      `;
+      container.appendChild(loadingDiv);
+      scrollToBottom();
+
+      // Simulate AI response
+      setTimeout(() => {
+        // Remove loading indicator
+        const indicator = document.getElementById('loading-indicator');
+        if (indicator) indicator.remove();
+
+        // Add AI response
+        messages.push({
+          role: 'assistant',
+          content: generateMockResponse(content),
+          timestamp: Date.now()
+        });
+
+        renderMessages();
+      }, 2000);
+    }
+
+    function generateMockResponse(userMessage) {
+      const responses = [
+        "I understand your request. Let me help you with that.",
+        "That's an interesting question! Here's what I can tell you...",
+        "I've processed your request. Here are the results.",
+        "Great question! Based on my analysis, I would suggest...",
+        "I've analyzed your input. Here's my response.",
+        "Thank you for your message. I'm here to assist you with that.",
+        "I've noted your request and can provide the following information."
+      ];
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    function scrollToBottom() {
+      const container = document.getElementById('messagesContainer');
+      setTimeout(() => {
+        container.scrollTop = container.scrollHeight;
+      }, 100);
+    }
+
+    // Initial render
+    renderMessages();
+  </script>
+</body>
+</html>
+
+
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\styles.css
+SIZE: 10706 bytes
+MODIFIED: 03/17/2026 00:26:13
+========================================
+
+/* Nexus OS Theme Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #0a0a0b;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: rgba(10, 10, 11, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(19, 91, 236, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 91, 236, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hud-scanline {
+  position: relative;
+}
+
+.hud-scanline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 245, 255, 0.3) 50%,
+    transparent 100%);
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    top: 0;
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.5;
+  }
+}
+
+.status-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(19, 91, 236, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(19, 91, 236, 0.7);
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Custom input focus */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(19, 91, 236, 0.5);
+  box-shadow: 0 0 0 2px rgba(19, 91, 236, 0.1);
+}
+
+/* Tab styles */
+.tab-button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.3);
+  color: #64748b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s;
+}
+
+.tab-button.active {
+  background: rgba(19, 91, 236, 0.2);
+  color: #135bec;
+  border-color: rgba(19, 91, 236, 0.3);
+}
+
+.tab-button:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+/* Card styles */
+.card {
+  background: rgba(10, 10, 11, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Input styles */
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  color: white;
+  transition: all 0.2s;
+}
+
+.input::placeholder {
+  color: #64748b;
+}
+
+.input:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+}
+
+a:hover {
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* Utility classes */
+.text-[10px] {
+  font-size: 10px;
+}
+
+.text-xs {
+  font-size: 12px;
+}
+
+.text-sm {
+  font-size: 14px;
+}
+
+.text-lg {
+  font-size: 18px;
+}
+
+.text-3xl {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.font-mono {
+  font-family: 'Courier New', monospace;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+
+.text-slate-400 {
+  color: #94a3b8;
+}
+
+.text-slate-500 {
+  color: #64748b;
+}
+
+.text-slate-600 {
+  color: #475569;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.text-[#135bec] {
+  color: #135bec;
+}
+
+.text-[#00f5ff] {
+  color: #00f5ff;
+}
+
+.text-[#10b981] {
+  color: #10b981;
+}
+
+.text-[#ff00ff] {
+  color: #ff00ff;
+}
+
+.text-[#f59e0b] {
+  color: #f59e0b;
+}
+
+.text-[#ef4444] {
+  color: #ef4444;
+}
+
+.bg-[#135bec] {
+  background-color: #135bec;
+}
+
+.bg-[#00f5ff] {
+  background-color: #00f5ff;
+}
+
+.bg-[#10b981] {
+  background-color: #10b981;
+}
+
+.bg-[#ff00ff] {
+  background-color: #ff00ff;
+}
+
+.bg-[#f59e0b] {
+  background-color: #f59e0b;
+}
+
+.bg-[#ef4444] {
+  background-color: #ef4444;
+}
+
+.bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.hover\:border-white\/10:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.hover\:bg-white\/5:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.hover\:bg-[#135bec]\/5:hover {
+  background-color: rgba(19, 91, 236, 0.05);
+}
+
+.hover\:bg-[#00f5ff]\/5:hover {
+  background-color: rgba(0, 245, 255, 0.05);
+}
+
+.hover\:bg-[#10b981]\/5:hover {
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.hover\:bg-[#ff00ff]\/5:hover {
+  background-color: rgba(255, 0, 255, 0.05);
+}
+
+.hover\:bg-[#00f5ff]\/80:hover {
+  background-color: rgba(0, 245, 255, 0.8);
+}
+
+.hover\:bg-[#10b981]\/80:hover {
+  background-color: rgba(16, 185, 129, 0.8);
+}
+
+.hover\:bg-[#135bec]\/30:hover {
+  background-color: rgba(19, 91, 236, 0.3);
+}
+
+.hover\:bg-[#00f5ff]\/30:hover {
+  background-color: rgba(0, 245, 255, 0.3);
+}
+
+.hover\:bg-[#10b981]\/30:hover {
+  background-color: rgba(16, 185, 129, 0.3);
+}
+
+.hover\:bg-[#ff00ff]\/30:hover {
+  background-color: rgba(255, 0, 255, 0.3);
+}
+
+.hover\:bg-[#135bec]\/80:hover {
+  background-color: rgba(19, 91, 236, 0.8);
+}
+
+.hover\:text-[#135bec]:hover {
+  color: #135bec;
+}
+
+.hover\:text-[#00f5ff]:hover {
+  color: #00f5ff;
+}
+
+.hover\:text-[#10b981]:hover {
+  color: #10b981;
+}
+
+.hover\:text-[#ff00ff]:hover {
+  color: #ff00ff;
+}
+
+.hover\:text-white:hover {
+  color: white;
+}
+
+.rounded-lg {
+  border-radius: 8px;
+}
+
+.rounded-xl {
+  border-radius: 12px;
+}
+
+.rounded-full {
+  border-radius: 50%;
+}
+
+.p-2 {
+  padding: 8px;
+}
+
+.p-3 {
+  padding: 12px;
+}
+
+.p-4 {
+  padding: 16px;
+}
+
+.p-6 {
+  padding: 24px;
+}
+
+.px-2 {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.px-4 {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.px-6 {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.py-2 {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.py-4 {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.py-6 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.py-8 {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.pt-4 {
+  padding-top: 16px;
+}
+
+.mb-1 {
+  margin-bottom: 4px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-3 {
+  margin-bottom: 12px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+
+.mb-6 {
+  margin-bottom: 24px;
+}
+
+.mr-2 {
+  margin-right: 8px;
+}
+
+.ml-4 {
+  margin-left: 16px;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-3 {
+  gap: 12px;
+}
+
+.gap-4 {
+  gap: 16px;
+}
+
+.gap-6 {
+  gap: 24px;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+.h-32 {
+  height: 128px;
+}
+
+.h-8 {
+  height: 32px;
+}
+
+.size-8 {
+  width: 32px;
+  height: 32px;
+}
+
+.size-12 {
+  width: 48px;
+  height: 48px;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.max-w-4xl {
+  max-width: 56rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.w-64 {
+  width: 256px;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.space-y-3 > * + * {
+  margin-top: 12px;
+}
+
+.space-y-4 > * + * {
+  margin-top: 16px;
+}
+
+.space-y-6 > * + * {
+  margin-top: 24px;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+.transition-colors {
+  transition-colors 0.2s;
+}
+
+.transition-all {
+  transition: all 0.2s;
+}
+
+.border-l-4 {
+  border-left-width: 4px;
+}
+
+.border-l-[#135bec] {
+  border-left-color: #135bec;
+}
+
+.border-l-[#00f5ff] {
+  border-left-color: #00f5ff;
+}
+
+.border-l-[#10b981] {
+  border-left-color: #10b981;
+}
+
+.border-l-[#ff00ff] {
+  border-left-color: #ff00ff;
+}
+
+.border-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.border-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.max-h-[400px] {
+  max-height: 400px;
+}
+
+.max-h-[500px] {
+  max-height: 500px;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.rounded-md {
+  border-radius: 6px;
+}
+
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+.from-slate-900 {
+  --tw-gradient-from: #0f172a;
+  --tw-gradient-to: rgb(15 23 42 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-black {
+  --tw-gradient-to: #000000;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.select-none {
+  user-select: none;
+}
+
+
+
+
+========================================
+FILE: C:\Users\LENOVO\Desktop\2etude\semester2\cloude\nexus_1.4\nexus-standalone\tasks.html
+SIZE: 11349 bytes
+MODIFIED: 03/17/2026 00:28:58
+========================================
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Matrix - Nexus</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex h-screen overflow-hidden tech-grid">
+    <!-- Sidebar -->
+    <aside class="w-64 glass-panel border-r border-white/10 flex flex-col p-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 p-3 mb-6">
+        <div class="size-12 rounded-lg bg-gradient-to-br from-slate-900 to-black flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#00f5ff] text-2xl">hub</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">NEXUS</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">COMMAND CENTER</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 space-y-1">
+        <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="tasks.html" class="flex items-center gap-3 p-3 rounded-lg bg-[#135bec]/20 border border-[#135bec]/30 text-white">
+          <span class="material-symbols-outlined text-[#135bec]">checklist</span>
+          <span class="text-sm font-medium">Tasks</span>
+        </a>
+        <a href="calendar.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="text-sm font-medium">Calendar</span>
+        </a>
+        <a href="finance.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 hover:text-white text-slate-400 transition-colors">
+          <span class="material-symbols-outlined">mindfulness</span>
+          <span class="text-sm font-medium">Knowledge</span>
+        </a>
+      </nav>
+
+      <!-- User Profile -->
+      <div class="border-t border-white/10 pt-4 mt-4">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-black/40">
+          <div class="size-10 rounded-full bg-gradient-to-br from-[#135bec] to-[#ff00ff] flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">person</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Admin User</p>
+            <p class="text-[10px] font-mono text-slate-500">admin@nexus.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative hud-scanline">
+      <!-- Header -->
+      <header class="glass-panel border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-white">Task Matrix</h1>
+          <p class="text-[10px] font-mono text-[#00f5ff]">TASK_MANAGEMENT</p>
+        </div>
+        <button class="p-2 text-slate-400 hover:text-white transition-colors z-50" title="System Parameters">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-6">
+        <!-- Add Task -->
+        <div class="card">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-[#135bec]">add_task</span>
+            <h3 class="font-mono text-sm font-bold uppercase tracking-tight">New Task</h3>
+          </div>
+          <div class="flex gap-3">
+            <input type="text" id="taskInput" class="input flex-1" placeholder="Enter task title..." onkeypress="if(event.key === 'Enter') addTask()">
+            <button onclick="addTask()" class="bg-[#135bec] hover:bg-[#135bec]/80 text-white font-mono px-4 py-2 rounded-lg font-medium">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Task Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card border-l-4 border-l-[#f59e0b]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Pending</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="pendingCount">2</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#135bec]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">In Progress</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="inProgressCount">1</h4>
+          </div>
+          <div class="card border-l-4 border-l-[#10b981]">
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Completed</p>
+            <h4 class="text-3xl font-bold font-mono text-white" id="completedCount">1</h4>
+          </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="card overflow-hidden">
+          <div class="p-4 border-b border-white/10 bg-black/40">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#135bec]">checklist</span>
+              <h3 class="text-[#135bec] font-mono text-xs font-bold uppercase tracking-widest">All Tasks</h3>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="p-4">
+            <div class="flex gap-2 mb-4">
+              <button class="tab-button active" onclick="filterTasks('all')">All (4)</button>
+              <button class="tab-button" onclick="filterTasks('pending')">Pending (2)</button>
+              <button class="tab-button" onclick="filterTasks('in-progress')">In Progress (1)</button>
+              <button class="tab-button" onclick="filterTasks('completed')">Completed (1)</button>
+            </div>
+
+            <div id="tasksList" class="space-y-3 max-h-[400px] overflow-y-auto">
+              <!-- Tasks will be rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let tasks = [
+      {
+        id: '1',
+        title: 'Finish project report',
+        description: 'Complete the quarterly report with all metrics and analysis',
+        priority: 'high',
+        status: 'in-progress',
+        dueDate: '2024-03-20'
+      },
+      {
+        id: '2',
+        title: 'Review code changes',
+        description: 'Review and approve the latest pull requests',
+        priority: 'medium',
+        status: 'pending',
+        dueDate: '2024-03-21'
+      },
+      {
+        id: '3',
+        title: 'Update documentation',
+        description: 'Update the API documentation with new endpoints',
+        priority: 'low',
+        status: 'completed',
+        dueDate: '2024-03-25'
+      },
+      {
+        id: '4',
+        title: 'Fix connection issues',
+        description: 'Resolve Hugging Face Space connection problems',
+        priority: 'high',
+        status: 'pending',
+        dueDate: '2024-03-19'
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    function renderTasks() {
+      const filteredTasks = currentFilter === 'all'
+        ? tasks
+        : tasks.filter(t => t.status === currentFilter);
+
+      const container = document.getElementById('tasksList');
+      container.innerHTML = filteredTasks.map(task => `
+        <div class="card p-4 border-white/5 hover:border-white/10 transition-colors">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1 min-w-0">
+              <h4 class="font-mono text-sm font-semibold text-white mb-1 truncate">${task.title}</h4>
+              <p class="text-[10px] font-mono text-slate-400 mb-2 line-clamp-2">${task.description}</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="badge ${getPriorityColor(task.priority)}">${task.priority}</span>
+                <span class="badge ${getStatusColor(task.status)}">${task.status}</span>
+                <span class="text-[10px] font-mono text-slate-500">Due: ${task.dueDate}</span>
+              </div>
+            </div>
+            ${task.status !== 'completed' ? `
+              <button onclick="updateTaskStatus('${task.id}', '${task.status === 'pending' ? 'in-progress' : 'completed'}')"
+                class="h-8 px-2 hover:bg-[#10b981]/20 hover:text-[#10b981] rounded transition-colors"
+                title="${task.status === 'pending' ? 'Start Task' : 'Complete Task'}">
+                <span class="material-symbols-outlined text-lg">
+                  ${task.status === 'pending' ? 'play_arrow' : 'check_circle'}
+                </span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      updateStats();
+    }
+
+    function getPriorityColor(priority) {
+      switch (priority) {
+        case 'high': return 'bg-[#ef4444] text-white';
+        case 'medium': return 'bg-[#f59e0b] text-white';
+        case 'low': return 'bg-[#10b981] text-white';
+        default: return 'bg-slate-500 text-white';
+      }
+    }
+
+    function getStatusColor(status) {
+      switch (status) {
+        case 'completed': return 'bg-[#10b981] text-white';
+        case 'in-progress': return 'bg-[#135bec] text-white';
+        case 'pending': return 'bg-slate-500 text-white';
+        default: return 'bg-slate-500 text-white';
+      }
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const newTask = {
+        id: Date.now().toString(),
+        title,
+        description: '',
+        priority: 'medium',
+        status: 'pending',
+        dueDate: new Date().toISOString().split('T')[0]
+      };
+
+      tasks.unshift(newTask);
+      input.value = '';
+      renderTasks();
+    }
+
+    function updateTaskStatus(taskId, newStatus) {
+      const task = tasks.find(t => t.id === taskId);
+      if (task) {
+        task.status = newStatus;
+        renderTasks();
+      }
+    }
+
+    function filterTasks(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderTasks();
+    }
+
+    function updateStats() {
+      document.getElementById('pendingCount').textContent = tasks.filter(t => t.status === 'pending').length;
+      document.getElementById('inProgressCount').textContent = tasks.filter(t => t.status === 'in-progress').length;
+      document.getElementById('completedCount').textContent = tasks.filter(t => t.status === 'completed').length;
+    }
+
+    // Initial render
+    renderTasks();
+  </script>
+</body>
+</html>
+
+
+
