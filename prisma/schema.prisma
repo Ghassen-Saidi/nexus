@@ -1,0 +1,97 @@
+// Nexus OS - AI-Powered Productivity Command Center
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  telegramId    BigInt?  @unique @map("telegram_id")
+  username      String?
+  firstName     String?  @map("first_name")
+  lastName      String?  @map("last_name")
+  languageCode  String?  @map("language_code")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  tasks         Task[]
+  events        Event[]
+  transactions  Transaction[]
+  chatMessages  ChatMessage[]
+
+  @@map("users")
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  userId      String?  @map("user_id")
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  priority    String   @default("medium") // high, medium, low
+  status      String   @default("pending") // pending, in-progress, completed
+  dueDate     DateTime? @map("due_date")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([status])
+  @@index([dueDate])
+  @@map("tasks")
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  userId      String?  @map("user_id")
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  date        DateTime
+  time        String   @default("09:00")
+  duration    String   @default("1h")
+  type        String   @default("meeting") // meeting, reminder, deadline
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([date])
+  @@map("events")
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  userId      String?  @map("user_id")
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  amount      Float
+  category    String
+  type        String   // income, expense
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([date])
+  @@map("transactions")
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   // user, assistant, system
+  content   String   @db.Text
+  source    String   @default("web") // web, telegram
+  timestamp DateTime @default(now()) @map("timestamp")
+
+  @@index([userId])
+  @@index([timestamp])
+  @@map("chat_messages")
+}
